@@ -1,6 +1,71 @@
 <!DOCTYPE html>
 <html lang="tr">
 
+
+<!-- NEW YEAR SNOW START -->
+<style>
+  #new-year-snow {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 70;
+  }
+
+  .pearl-snowflake {
+    position: absolute;
+    top: -20px;
+    width: var(--size);
+    height: var(--size);
+    color: #f8f6f0;
+    font-size: var(--size);
+    line-height: 1;
+    text-align: center;
+    text-shadow:
+      0 0 3px rgba(255, 255, 255, 0.5),
+      0 0 6px rgba(220, 230, 245, 0.3);
+    opacity: 0;
+    animation: pearl-snowfall var(--duration) linear infinite;
+    animation-delay: var(--delay);
+  }
+
+  .pearl-snowflake::before {
+    content: "❄︎";
+  }
+
+  @keyframes pearl-snowfall {
+    0% {
+      transform: translate3d(0, -15px, 0);
+      opacity: 0;
+    }
+
+    10% {
+      opacity: var(--opacity);
+    }
+
+    50% {
+      transform: translate3d(5px, 50vh, 0);
+    }
+
+    90% {
+      opacity: var(--opacity);
+    }
+
+    100% {
+      transform: translate3d(-5px, 105vh, 0);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #new-year-snow {
+      display: none;
+    }
+  }
+</style>
+<!-- NEW YEAR SNOW END -->
+
+
 <head>
   <!-- Google Analytics - Consent Based -->
   <script>
@@ -101,11 +166,11 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: fill;
       object-position: center center;
       display: block;
       z-index: 0;
-      transform: scale(1.02);
+      transform: none;
       filter: saturate(1.02) contrast(1.02);
       opacity: 1;
     }
@@ -145,6 +210,8 @@
     .lang-switch {
       display: inline-flex;
       gap: 4px;
+      align-items: center;
+      justify-content: center;
       padding: 4px;
       border-radius: 999px;
       background: rgba(9, 20, 35, 0.52);
@@ -179,15 +246,16 @@
       color: #fff;
       background: rgba(255, 255, 255, 0.08);
       border-color: rgba(200, 165, 106, 0.30);
-      transform: translateY(-1px);
+      transform: translateY(0px);
     }
 
     .lang-btn.active {
-      background: linear-gradient(180deg, #fff6df 0%, #e2bf82 100%);
+      background: #E8D5A3;
       color: #102d4b;
-      box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.25),
-        0 0 12px rgba(255, 232, 190, 0.35);
+      border: 1px solid #E8D5A3;
+      box-shadow: none;
+      appearance: none;
+      -webkit-appearance: none;
     }
 
     .lang-btn:active {
@@ -313,24 +381,16 @@
     }
 
     .hero-update-date {
-      position: absolute;
-      right: 18px;
-      bottom: 14px;
-      z-index: 4;
-
       font-family: "Manrope", sans-serif;
-      font-size: 10px;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 400;
       letter-spacing: 0.01em;
-
-      color: rgba(255, 255, 255, 0.88);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
-
-      background: rgba(4, 20, 39, 0.35);
-      padding: 5px 8px;
-
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      line-height: 1.5;
+      color: #E8D5A3;
+      text-align: center;
+      opacity: 1;
+      margin-top: 10px;
+      padding: 0;
     }
 
     .search-wrap {
@@ -1023,13 +1083,6 @@
         --sticky-offset: 126px;
       }
 
-      .hero-update-date {
-        right: 12px;
-        bottom: 10px;
-        font-size: 9px;
-        padding: 4px 6px;
-      }
-
       .item-name-wrap {
         max-width: 300px;
       }
@@ -1053,20 +1106,22 @@
       }
 
       .lang-switch {
-        gap: 4px;
-        padding: 4px;
+        gap: 2px;
+        padding: 2px;
+        margin-top: 18px;
+        margin-right: 8px;
       }
 
       .lang-btn {
-        min-width: 36px;
-        height: 30px;
-        padding: 0 10px;
-        font-size: 10px;
+        min-width: 30px;
+        height: 24px;
+        padding: 0 6px;
+        font-size: 9px;
         letter-spacing: 0.12em;
       }
 
       .hero-center {
-        padding: 64px 14px 18px;
+        padding: 84px 14px 18px;
       }
 
       .hero-brand {
@@ -1098,7 +1153,7 @@
       }
 
       h1 {
-        font-size: 48px;
+        font-size: 44px;
         letter-spacing: 0.04em;
       }
 
@@ -1256,7 +1311,7 @@
   <div class="shell">
     <div class="container">
       <header class="hero">
-        <img class="hero-bg-img" src="./hero.png" alt="İnci Balık masa görseli">
+        <img class="hero-bg-img" src="./hero-new-year.png" alt="İnci Balık yılbaşı görseli">
 
         <div class="hero-inner">
           <div class="hero-topbar">
@@ -1271,14 +1326,13 @@
               <div class="hero-title-wrap">
                 <h1 id="site-title">İnci Balık</h1>
               </div>
-              <div class="hero-subtitle" id="hero-subtitle">Denizden Gelen Tatlar</div>
+              <div class="hero-subtitle" id="hero-subtitle" style="display: none;">Denizden Gelen Tatlar</div>
             </div>
           </div>
-          <div class="hero-update-date">
-            Son Güncellenme Tarihi: 2 Ekim 2026
-          </div>
+
         </div>
       </header>
+
 
       <div class="search-wrap">
         <div class="search-bar">
@@ -1323,6 +1377,9 @@
       </div>
 
       <div class="footer-note" id="footer-note">Afiyetle.</div>
+      <div class="hero-update-date">
+        Son Güncellenme Tarihi: 2 Ekim 2026
+      </div>
 
       <footer class="site-footer">
         <div class="site-footer-line"></div>
@@ -2212,6 +2269,140 @@
     });
   </script>
   <!-- COOKIE CONSENT END -->
+
+  <!-- NEW YEAR ANIMATION START -->
+  <script>
+    const NEW_YEAR_MODE = true;
+
+    if (
+      NEW_YEAR_MODE &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const snowContainer = document.createElement("div");
+      snowContainer.id = "new-year-snow";
+      snowContainer.setAttribute("aria-hidden", "true");
+      document.body.appendChild(snowContainer);
+
+      const snowCount = window.innerWidth <= 520 ? 22 : 35;
+
+      for (let i = 0; i < snowCount; i++) {
+        const snowflake = document.createElement("span");
+        snowflake.className = "pearl-snowflake";
+
+        const side = Math.random() < 0.5;
+
+        snowflake.style.left = side
+          ? (2 + Math.random() * 10) + "%"
+          : (86 + Math.random() * 10) + "%";
+
+        snowflake.style.setProperty(
+          "--size", (8 + Math.random() * 8) + "px"
+        );
+
+        snowflake.style.setProperty(
+          "--duration", (12 + Math.random() * 12) + "s"
+        );
+
+        snowflake.style.setProperty(
+          "--delay", (-Math.random() * 24) + "s"
+        );
+
+        snowflake.style.setProperty(
+          "--opacity", 0.3 + Math.random() * 0.5
+        );
+
+        snowContainer.appendChild(snowflake);
+      }
+    }
+  </script>
+  <!-- NEW YEAR ANIMATION END -->
 </body>
+<!-- TEMPORARY CLOSURE SCREEN START -->
+
+<style>
+  #temporary-closed {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: #06192d;
+    color: #f7f1e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    box-sizing: border-box;
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  #temporary-closed h1 {
+    color: #c8a56a;
+    font-size: 38px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    margin: 0;
+  }
+
+  #temporary-closed p {
+    font-size: 21px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .closed-divider {
+    width: 65px;
+    height: 1px;
+    margin: 20px auto;
+    background: #c8a56a;
+    opacity: 0.7;
+  }
+
+  .closed-signature {
+    position: absolute;
+    bottom: 28px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .closed-designed-by {
+    display: block;
+    margin-bottom: 5px;
+    font-family: "Manrope", sans-serif;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    color: #c8a56a;
+  }
+
+  .closed-designer-name {
+    display: block;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+    font-weight: 500;
+    font-style: italic;
+    color: #f7f1e8;
+  }
+</style>
+
+<div id="temporary-closed">
+  <div class="closed-content">
+    <h1>İNCİ BALIK</h1>
+
+    <div class="closed-divider"></div>
+
+    <p>
+      Dijital menümüz geçici olarak hizmet dışıdır.<br>
+      Anlayışınız için teşekkür ederiz.
+    </p>
+  </div>
+
+  <div class="closed-signature">
+    <span class="closed-designed-by">DESIGNED BY</span>
+    <span class="closed-designer-name">Zeynep Mutlu</span>
+  </div>
+</div>
+
+<!-- TEMPORARY CLOSURE SCREEN END -->
 
 </html>
